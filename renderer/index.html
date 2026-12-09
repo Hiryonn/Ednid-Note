@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Ednid Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ednid Notes</div>
+    <div class="menu">
+      <button id="btnNewPage" title="Nouvelle page (Ctrl+N)">Nouvelle page</button>
+      <button id="btnNewBook" title="Nouveau carnet">Nouveau carnet</button>
+      <button id="btnImport" title="Importer un fichier Markdown">Importer .md</button>
+      <button id="btnExport" title="Exporter la page en Markdown">Exporter .md</button>
+      <button id="btnDelete" title="Supprimer la page (deux clics)">Supprimer</button>
+    </div>
+    <div id="ednidAccount" class="account"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <input id="search" type="search" placeholder="Rechercher (Ctrl+F)" aria-label="Rechercher">
+      <h3>Carnets</h3>
+      <ul id="notebooks" class="list"></ul>
+      <h3>Tags</h3>
+      <ul id="tags" class="tags"></ul>
+    </aside>
+
+    <section class="pages">
+      <div class="pages-head"><span id="pagesTitle">Pages</span></div>
+      <ul id="pages" class="list"></ul>
+    </section>
+
+    <main class="main">
+      <div class="editbar">
+        <input id="pageTitle" type="text" readonly aria-label="Titre de la page">
+        <div class="modes" role="group" aria-label="Affichage">
+          <button data-mode="edit" class="on">Éditer</button>
+          <button data-mode="split">Côte à côte</button>
+          <button data-mode="preview">Aperçu</button>
+        </div>
+      </div>
+      <div id="workspace" class="workspace" data-mode="edit">
+        <textarea id="editor" spellcheck="true" placeholder="Écrivez en Markdown : # titre, **gras**, - liste, - [ ] tâche, #tag…"></textarea>
+        <div id="preview" class="preview" aria-label="Aperçu"></div>
+      </div>
+      <footer class="statusbar">
+        <span id="stats"></span>
+        <span id="saveState"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/ednid-ui.js"></script>
+  <script src="markdown.js"></script>
+  <script src="notes-model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
