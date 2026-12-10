@@ -12,6 +12,8 @@
   let dirty = false;
   let saveTimer = null;
   let flashTimer = null;
+  let hist = null;           // annuler / rétablir de l'éditeur (historique.js), une pile par page ouverte
+  let histPageId = null;
 
   const esc = (s) => NotesMarkdown.esc(s);
   const current = () => model.pages.find((p) => p.id === currentId) || null;
@@ -84,6 +86,7 @@
     const editor = $('editor');
     const title = $('pageTitle');
     if (!page) {
+      histPageId = null;
       editor.value = '';
       editor.disabled = true;
       title.value = '';
@@ -92,7 +95,15 @@
       return;
     }
     editor.disabled = false;
-    if (document.activeElement !== editor && editor.value !== page.body) editor.value = page.body;
+    if (histPageId !== page.id) {
+      // Autre page : son texte, et un historique d'annulation neuf
+      editor.value = page.body;
+      histPageId = page.id;
+      if (hist) hist.reset();
+    } else if (document.activeElement !== editor && editor.value !== page.body) {
+      editor.value = page.body;
+      if (hist) hist.reset();
+    }
     title.value = page.title;
     renderPreview(page.body);
     const words = NotesMarkdown.plainOf(page.body).split(/\s+/).filter(Boolean).length;
@@ -241,6 +252,9 @@
     $('btnExport').addEventListener('click', exportMarkdown);
     $('btnDelete').addEventListener('click', deleteCurrent);
     $('editor').addEventListener('input', onEdit);
+    // Ctrl+Z / Ctrl+Y / Ctrl+Maj+Z : l'annulation native ne revenait qu'une lettre en arrière,
+    // car l'aperçu et les listes sont redessinés à chaque frappe
+    hist = window.EdnidHistorique.bindField($('editor'), { onChange: onEdit });
     $('search').addEventListener('input', () => { renderPages(); });
 
     $('notebooks').addEventListener('click', (e) => {

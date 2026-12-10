@@ -1,7 +1,7 @@
 {
   "name": "ednid-notes",
   "productName": "Ednid Notes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Carnet de notes Markdown dans l'esprit d'OneNote et Obsidian : carnets, #tags, recherche.",
   "main": "main.js",
   "author": "Ednid Factory",
