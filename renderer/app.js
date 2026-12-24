@@ -264,6 +264,10 @@
       tag = null;
       renderAll();
     });
+    $('notebooks').addEventListener('dblclick', (e) => {
+      const li = e.target.closest('li[data-nb]');
+      if (li && li.dataset.nb) renameNotebookInline(li.dataset.nb);
+    });
     $('tags').addEventListener('click', (e) => {
       const li = e.target.closest('li[data-tag]');
       if (!li) return;

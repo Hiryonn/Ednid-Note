@@ -1,0 +1,44 @@
+/* Ednid Notes sur téléphone : la liste des pages, ou une page ; jamais les trois colonnes */
+@media (max-width: 760px) {
+  .topbar { padding: 8px 14px; min-height: 52px; }
+  .brand { flex: 1; font-size: 18px; margin: 0; }
+  .menu { flex: none; flex-wrap: nowrap; }
+  .menu > button { display: none; }
+  .account { max-width: 40vw; overflow: hidden; }
+
+  .layout { display: flex; flex-direction: column; }
+  .side { border: 0; padding: 10px 14px 0; flex: none; overflow: visible; }
+  .side h3, .pages-head { display: none; }
+  #search { padding: 11px 14px; font-size: 16px; border-radius: 10px; }
+  #notebooks, #tags { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 10px -14px 0; padding: 0 14px 2px; }
+  #notebooks li { flex: none; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--bg-3); }
+  #notebooks li.sel { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .tags li { flex: none; padding: 5px 11px; font-size: 13px; }
+  .pages { flex: 1; border: 0; padding: 12px 14px 96px; }
+  #pages li { padding: 12px 14px; margin-bottom: 8px; background: var(--bg-3); border-radius: 12px; }
+  #pages li.sel { background: var(--bg-3); }
+  .list li .name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  #notebooks li .name { font-size: 14px; font-weight: 500; margin: 0; }
+
+  .main { display: none; }
+  body[data-vue="page"] .main { display: flex; flex: 1; }
+  body[data-vue="page"] .topbar, body[data-vue="page"] .side, body[data-vue="page"] .pages { display: none; }
+  .editbar { flex-wrap: wrap; gap: 8px; padding: 8px 10px; background: var(--bg-2); }
+  #pageTitle { flex: 1; font-size: 17px; }
+  .modes { order: 5; width: 100%; }
+  .modes button { flex: 1; padding: 8px; }
+  .modes [data-mode="split"] { display: none; }
+  #editor, .preview { padding: 14px 16px; }
+  #editor { font-size: 16px; }
+  .preview { font-size: 16px; overflow-wrap: anywhere; }
+  .toast { bottom: 90px; width: max-content; max-width: 90vw; }
+}
+.m-rond { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; flex: none; }
+.m-rond svg { width: 24px; height: 24px; }
+.m-ajout { position: fixed; right: 18px; bottom: 22px; width: 58px; height: 58px; border: 0; border-radius: 18px; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); z-index: 5; }
+.m-ajout svg { width: 28px; height: 28px; }
+body[data-vue="page"] .m-ajout { display: none; }
+.m-menu { position: fixed; right: 10px; top: 56px; z-index: 20; min-width: 220px; padding: 6px; background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.m-menu button { display: block; width: 100%; padding: 13px 14px; border: 0; background: none; text-align: left; font-size: 15px; }
+.m-menu[hidden] { display: none; }
+@media (min-width: 761px) { .m-rond, .m-ajout, .m-menu { display: none; } }
